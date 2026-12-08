@@ -12,8 +12,8 @@ This document tracks known security debt, architectural trade-offs, build/enviro
 * **Plaintext Security Question Answers (`AccountRepository.java`):**
   `createAccount` hashes `Password`, but stores the security recovery `Answer` in plaintext in the `ACCOUNT` table.
   * *Recommendation:* Normalize and hash recovery answers before persisting them.
-* **Documented Local Database Credentials (`README.md`):**
-  `README.md` lists local MySQL credentials (`TCubedTs` / `TCubed2026`). These are strictly for local development—confirm that production Aiven MySQL uses separate credentials injected via Koyeb environment/JVM configuration.
+* **Documented Local Database Credentials (`START_HERE.md` / `database/SetupDB.sql`):**
+  Local setup instructions reference local MySQL credentials (`TCubedTs` / `TCubed2026`). These are strictly for local development—replace them with environment-injected credentials whenever the next team performs live web deployment.
 
 ---
 
@@ -44,25 +44,17 @@ This document tracks known security debt, architectural trade-offs, build/enviro
 
 * **Windows `JAVA_HOME` with NetBeans Bundled JDK:**
   Running `.\mvnw.cmd` from PowerShell fails if `JAVA_HOME` is unset, because NetBeans uses its own bundled JDK (e.g., `C:\Program Files\Apache NetBeans\jdk`) without registering `JAVA_HOME` in Windows.
-* **Unit Test Coverage Gaps (`src/test/`):**
-  Automated tests currently exist for `ProjectApiControllerTest`, `TaskApiControllerTest`, `ProjectRepositoryTest`, and `TaskRepositoryTest`. There is no automated test coverage yet for:
-  * Authentication & session security (`AuthController`, `AuthInterceptor`, `AccountRepository`)
-  * Board views (`BoardController`, `ProjectController`)
-  * Domain models (`Account`, `Project`, `Task`, `TaskStatus`)
-* **Java 23+ / Byte Buddy Compatibility (`pom.xml`):** Spring Boot 3.2.0 bundles Byte Buddy `1.14.10`, which officially supports up to Java 22. Running Mockito tests on newer JDKs (such as NetBeans' bundled Java 26) requires `-Dnet.bytebuddy.experimental=true` until Spring Boot / Byte Buddy is upgraded, or using JDK 17–21.
+* **Unit Test Coverage Gaps (`src/test/java/edu/regis/tcubed/`):**
+  The suite currently includes 11 JUnit 5 / Mockito test classes (`AccountControllerTest`, `ArchiveApiControllerTest`, `AuthControllerTest`, `BoardControllerTest`, `ProjectApiControllerTest`, `TaskApiControllerTest`, `AccountRepositoryTest`, `ProjectRepositoryTest`, `TaskRepositoryTest`, `AccountTest`, and `TaskStatusTest`). Remaining untested classes are limited to:
+  * `AuthInterceptor` (`config/AuthInterceptor.java`)
+  * `ProjectController` (`controller/ProjectController.java`)
+  * `DatabaseConnectionManager` (`repository/DatabaseConnectionManager.java`)
+* **Java 23+ / Byte Buddy Compatibility (`pom.xml`):** Spring Boot 3.2.0 bundles Byte Buddy `1.14.10`, which officially supports up to Java 22. `pom.xml` already configures `-Dnet.bytebuddy.experimental=true -XX:+EnableDynamicAgentLoading` in `maven-surefire-plugin` as a temporary workaround for newer JDKs until Spring Boot is upgraded.
 
 ---
 
 ## 4. Open Functional Bugs
 
-> *Add any known UI, API, or database bugs below before handoff.*
+There are **no known blocker functional bugs** at the Version 1.0 handoff.
 
-### [Bug Title — e.g., Drag-and-drop position not persisting after refresh]
-* **Severity:** Blocker / Major / Minor
-* **Area / Files:** `src/main/java/edu/regis/tcubed/...`
-* **Steps to Reproduce:**
-  1. Log in as `<user>` and navigate to `<route>`.
-  2. Perform `<action>`.
-* **Expected Behavior:** ...
-* **Actual Behavior:** ...
-* **Notes / Suspected Cause:** ...
+> **Note for v2.0 Developers:** Log any new UI, API, or database defects discovered during future sprints below (including severity, affected files, steps to reproduce, and expected vs. actual behavior).
