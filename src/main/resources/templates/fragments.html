@@ -38,5 +38,28 @@
             </div>
         </div>
     </header>
+
+    <!-- Public navigation header for unauthenticated visitors -->
+    <header data-th-fragment="public-nav" class="navbar">
+        <a data-th-href="@{/}" class="brand-lockup">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="64" height="64" rx="14" fill="#052849"/>
+                <path d="M14 18H40V25H31V48H23V25H14V18Z" fill="#FFFFFF"/>
+                <rect x="44" y="16" width="8" height="4.5" rx="1.5" fill="#FFC700"/>
+                <rect x="44" y="22.5" width="8" height="4.5" rx="1.5" fill="#0084FF"/>
+                <rect x="44" y="29" width="8" height="4.5" rx="1.5" fill="#0084FF"/>
+            </svg>
+            <span class="brand-wordmark">
+                <span class="brand-t">T</span><span class="brand-cubed">Cubed</span>
+            </span>
+        </a>
+        <nav class="nav-links">
+            <a data-th-href="@{/whats-new}" class="nav-version-link">What's New <span class="version-pill">v1.0</span></a>
+        </nav>
+        <div class="public-nav-actions">
+            <a data-th-href="@{/login}" class="btn-secondary nav-btn">Log In</a>
+            <a data-th-href="@{/register}" class="btn-primary nav-btn">Get Started</a>
+        </div>
+    </header>
 </body>
 </html>
