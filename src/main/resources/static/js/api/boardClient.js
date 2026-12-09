@@ -2,6 +2,10 @@
  * Asynchronous client operations for the TCubed task board.
  */
 
+const ICON_SQUARE_PEN = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>';
+const ICON_FOLDER_INPUT = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1"/><path d="M2 13h10"/><path d="m9 16 3-3-3-3"/></svg>';
+const ICON_USER = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
 /**
  * Creates and displays a toast notification in the fixed bottom-right container.
  * Automatically removes the toast after 3000ms.
@@ -94,7 +98,7 @@ function appendTaskToBoard(task) {
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'btn-edit-task';
-    editBtn.textContent = '✏️';
+    editBtn.innerHTML = ICON_SQUARE_PEN;
     editBtn.title = 'Edit Task';
     editBtn.setAttribute('draggable', 'false');
     editBtn.onclick = function(e) {
@@ -126,7 +130,6 @@ function appendTaskToBoard(task) {
 
     const assigneeSmall = document.createElement('small');
     assigneeSmall.className = 'task-assignee';
-    assigneeSmall.style.color = 'gray';
     assigneeSmall.textContent = task.assignee || 'Unassigned';
     taskDiv.appendChild(assigneeSmall);
 
@@ -505,7 +508,7 @@ function addArchiveFolderOption(position, name) {
     }
     const option = document.createElement('option');
     option.value = posStr;
-    option.textContent = `📁 Archive: ${name}`;
+    option.textContent = `Archive: ${name}`;
     select.appendChild(option);
 }
 
@@ -590,7 +593,8 @@ function renderTrashList(tasks) {
         metaDiv.className = 'trash-item-meta';
 
         const assigneeSpan = document.createElement('span');
-        assigneeSpan.textContent = `👤 ${task.assignee || 'Unassigned'}`;
+        assigneeSpan.className = 'trash-item-assignee';
+        assigneeSpan.innerHTML = `${ICON_USER} <span>${escapeHtml(task.assignee || 'Unassigned')}</span>`;
 
         const retentionBadge = document.createElement('span');
         retentionBadge.className = 'retention-badge';
@@ -608,7 +612,7 @@ function renderTrashList(tasks) {
         const restoreBtn = document.createElement('button');
         restoreBtn.type = 'button';
         restoreBtn.className = 'btn-restore';
-        restoreBtn.textContent = '↩️ Restore';
+        restoreBtn.textContent = 'Restore';
         restoreBtn.onclick = () => restoreTrashTask(task.taskId);
 
         const deleteBtn = document.createElement('button');
@@ -767,7 +771,7 @@ function renderArchiveFolders(folders) {
 
         const titleSpan = document.createElement('div');
         titleSpan.className = 'archive-folder-title';
-        titleSpan.innerHTML = `📁 <strong>${escapeHtml(folder.name)}</strong> <span style="font-size: 0.82rem; font-weight: normal; color: #64748b;">(${folder.tasks.length} task${folder.tasks.length === 1 ? '' : 's'})</span>`;
+        titleSpan.innerHTML = `${ICON_FOLDER_INPUT} <strong>${escapeHtml(folder.name)}</strong> <span style="font-size: 0.82rem; font-weight: normal; color: var(--text-muted);">(${folder.tasks.length} task${folder.tasks.length === 1 ? '' : 's'})</span>`;
 
         header.appendChild(titleSpan);
 
@@ -803,7 +807,7 @@ function renderArchiveFolders(folders) {
                 const restoreBtn = document.createElement('button');
                 restoreBtn.type = 'button';
                 restoreBtn.className = 'btn-restore';
-                restoreBtn.textContent = '↩️ Restore to Board';
+                restoreBtn.textContent = 'Restore to Board';
                 restoreBtn.onclick = () => restoreArchiveTask(task.taskId, folder.bucketId);
 
                 const deleteBtn = document.createElement('button');
@@ -974,7 +978,7 @@ async function openArchivePickerModal(taskId) {
                         const opt = document.createElement('option');
                         opt.value = folder.position;
                         opt.setAttribute('data-name', folder.name);
-                        opt.textContent = `📁 ${folder.name} (${folder.tasks.length} tasks)`;
+                        opt.textContent = `${folder.name} (${folder.tasks.length} tasks)`;
                         select.appendChild(opt);
                     });
                 }

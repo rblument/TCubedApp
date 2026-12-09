@@ -12,7 +12,7 @@ import java.sql.SQLException;
 
 /**
  * Controller handling user authentication, session management, and routing
- * between the login page and projects dashboard.
+ * across the public landing page, release notes, login/registration, and dashboard.
  *
  * @author Oscar Castillo Saucedo, Thomas Wintenburg
  */
@@ -28,17 +28,25 @@ public class AuthController {
     
     /**
      * Handles requests to the root URL ("/").
-     * Redirects to "/login" if no user is logged in, or to "/my-tasks" if authenticated.
+     * Renders the public landing page ("landing"), which dynamically adapts
+     * its action buttons based on whether a user session is active.
      *
      * @param session the current {@link HttpSession}
-     * @return a redirect URL to "/login" or "/my-tasks"
+     * @return the name of the Thymeleaf landing view template ("landing")
      */
     @GetMapping("/")
     public String handleRoot(HttpSession session) {
-        if (session == null || session.getAttribute("userId") == null) {
-            return "redirect:/login";
-        }
-        return "redirect:/my-tasks";
+        return "landing";
+    }
+
+    /**
+     * Renders the public "What's New" release notes page.
+     *
+     * @return the name of the Thymeleaf release notes view template ("whats-new")
+     */
+    @GetMapping("/whats-new")
+    public String showWhatsNewPage() {
+        return "whats-new";
     }
     
     /**

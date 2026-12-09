@@ -58,4 +58,29 @@ class AuthControllerTest {
         assertEquals("login", view);
         assertEquals("Invalid Credentials", model.get("error"));
     }
+
+    @Test
+    @DisplayName("handleRoot returns landing view for unauthenticated visitors")
+    void handleRootReturnsLandingWhenUnauthenticated() {
+        assertEquals("landing", controller.handleRoot(null));
+        assertEquals("landing", controller.handleRoot(session));
+    }
+
+    @Test
+    @DisplayName("handleRoot returns landing view without redirecting when user is authenticated")
+    void handleRootReturnsLandingWhenAuthenticated() {
+        session.setAttribute("userId", "test@regis.edu");
+
+        String view = controller.handleRoot(session);
+
+        assertEquals("landing", view);
+    }
+
+    @Test
+    @DisplayName("showWhatsNewPage returns whats-new view")
+    void showWhatsNewPageReturnsWhatsNewView() {
+        String view = controller.showWhatsNewPage();
+
+        assertEquals("whats-new", view);
+    }
 }

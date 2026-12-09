@@ -22,6 +22,24 @@ To maintain consistency across frontend and backend development, the team has ag
 
 ## 📝 Changelog
 
+### [Sprint 6] - Version 1.0 Release Polish, Landing Page, & Capstone Handoff
+
+#### Added
+* **Public Landing Page (`landing.html`, `AuthController.handleRoot`):** Added a public landing page featuring the hero catchphrase, stylized Kanban preview, session-aware CTAs, and feature overview.
+* **Versioned Release Page (`whats-new.html`, `GET /whats-new`, `WebConfig`):** Added a public `/whats-new` release notes route excluded from authentication interception, introducing cohort-based versioning (`v1.0` Fall 2026 release & `v2.0` handoff roadmap).
+* **Public Navigation Fragment (`fragments.html :: public-nav`):** Added a shared navigation fragment for unauthenticated visitors.
+* **Capstone Onboarding Guide (`START_HERE.md`):** Created an onboarding and architectural handoff guide for the inheriting capstone cohort.
+
+#### Changed & Enhanced
+* **Global UI Reskin (`style.css`, `fragments.html`, `login.html`, `register.html`):** Adopted the Deep Navy (`#052849`), Electric Blue (`#0084FF`), Gold (`#FFC700`), and Cool Off-White (`#F8FAFC`) palette with the custom white TCubed SVG brand lockup header.
+* **Iconography Upgrade:** Replaced UI emojis across templates and JS clients with crisp inline Lucide SVG icons (`folder-input`, `log-out`, `monitor-cog`, `square-pen`, `user-round-cog`, `user`).
+* **Repository Documentation (`README.md`):** Updated `README.md` with full setup instructions, test commands, and handoff links.
+* **Landing & Release Tests (`AuthControllerTest.java`):** Updated `AuthControllerTest.java` to verify `/` landing routing and `/whats-new` rendering.
+
+#### Fixed
+* **Edit Modal Button Alignment (`#taskEditModal`):** Standardized modal action button heights and baseline alignment in `#taskEditModal` (`Delete Task`, `Cancel`, `Save Changes`).
+* **Responsive Board Grid (`.board`):** Converted `.board` on `/my-tasks` and `/dashboard` from fixed-width columns to a responsive 3-column CSS Grid, eliminating trailing whitespace.
+
 ### [Sprint 5] - Dynamic Assignee Selection, Account Settings, & Archive/Trash Lifecycle
 
 #### Added
