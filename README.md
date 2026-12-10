@@ -31,25 +31,66 @@ Built by the **Fall 2026 Regis University CS 493 Senior Capstone** team (Oscar C
 ## Quick Start (Local Development)
 
 ### 1. Initialize & Seed the Local MySQL Database
-Run the schema script first, then load the idempotent development/QA seed data:
+
+**Warning:** `SetupDB.sql` drops and recreates `TCubedDB`,
+deleting existing data. `SeedDB.sql` deletes existing records
+before loading sample data.
+
+* Run these scripts only for fresh installations or intentional resets.
+* Back up any important data before running either script.
+* For existing databases, see the upgrade instructions in
+  [`START_HERE.md`](START_HERE.md).
+
 ```bash
 mysql -u root -p < database/SetupDB.sql
 mysql -u root -p TCubedDB < database/SeedDB.sql
 ```
+
 * **Seeded local test accounts:**
   * `test@regis.edu` / `TestP@ss`
   * `alison@regis.edu` / `AlisonP@ss1`
   * `bob@regis.edu` / `BobP@ss2`
   * `empty@regis.edu` / `EmptyP@ss3`
 
-### 2. Run the Application (NetBeans)
-Open the project in **Apache NetBeans** and click the green **Run** button—no terminal configuration or custom VM options are required for local development.
+### 2. Configure database connection
+
+The application provides the following local development defaults:
+
+| Variable | Default Value |
+| :--- | :--- |
+| `DB_URL` | `jdbc:mysql://localhost:3306/TCubedDB` |
+| `DB_USER` | `TCubedTs` |
+| `DB_PASSWORD` | Must be explicitly configured |
+
+All three values can be overridden through environment variables or JVM properties.
+
+### 3. running TCubed locally!
+
+**macOS / Linux:**
+
+```bash
+export DB_PASSWORD='TCubed2026'
+./mvnw spring-boot:run
+```
+
+**Windows:**
+
+```powershell
+$env:DB_PASSWORD = "TCubed2026"
+.\mvnw.cmd spring-boot:run
+```
+
+**Apache NetBeans:**
+
+Configure `-DDB_PASSWORD=TCubed2026` in the application's JVM options, then run the project.
+
+Provided credentials are intended for local dev only. Use actual db password if it differs from the default setup script.
 
 Once started, open a browser and navigate to:
+
 ```text
 http://localhost:8080
 ```
-
 ---
 
 ## Running Automated Tests

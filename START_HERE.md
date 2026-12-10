@@ -34,26 +34,90 @@ git checkout development && git pull origin development
 ```
 
 ### Step 1: Initialize and Seed the Local Database
-Run the schema creation script first, then load the idempotent development/QA seed data:
+
+***Warning:** SetupDB.sql drops and recreates the entire database. SeedDB.sql also deletes existing records before loading sample data. Back up any important data before running either script.
+
+Run schema script first, then optionally load the development/QA seed data:
+
 ```bash
 mysql -u root -p < database/SetupDB.sql
 mysql -u root -p TCubedDB < database/SeedDB.sql
 ```
-`SetupDB.sql` creates the `TCubedDB` database, the 6-table relational schema, and the local application user `'TCubedTs'@'localhost'` (password `TCubed2026`). `SeedDB.sql` resets and populates deterministic test accounts, projects, boards, buckets, and tasks.
 
-### Step 2: Run the Application (NetBeans One-Click Run)
-Open the `TCubedApp` project in **Apache NetBeans** and click the green **Run** button. No terminal commands or custom VM options are required for local development — the default local MySQL connection settings are already configured.
+`SetupDB.sql` creates:
+* `TCubedDB` database 
+* 6-table relational schema
+* local application user `'TCubedTs'@'localhost'` (password `TCubed2026`).
 
-Once started, open `http://localhost:8080` in your browser.
+`SeedDB.sql` resets and populates deterministic test accounts, projects, boards, buckets, and tasks.
 
-<details>
-<summary>Optional: JVM Flags for Remote Databases or Containerized Runs</summary>
+#### Upgrading an Existing Database - Fresh Installations do NOT require this step.
 
-Custom JVM flags (`-DDB_URL`, `-DDB_USER`, `-DDB_PASSWORD`) are only needed later if you connect to a remote/hosted database or containerize the application (or if you prefer running via `./mvnw spring-boot:run` against non-default credentials).
+Developers using an older version of the database schema may encounter task creation or editing errors caused by a missing `Assignee` column in the `TASK` table.
 
-</details>
+Connect to MySQL as an administrator:
 
-> **Windows / OneDrive Tip:** `pom.xml` includes a `windows-onedrive-fix` Maven profile that redirects the build output directory to `C:/NetBeansBuilds/${project.artifactId}/target` to avoid file-locking issues when the repository lives inside a synced OneDrive folder. Also, if `.\mvnw.cmd` reports that `JAVA_HOME` is unset, point `JAVA_HOME` to your NetBeans bundled JDK root (without `\bin`).
+```bash
+mysql -u root -p TCubedDB
+```
+
+Check current table structure:
+
+```sql
+DESCRIBE TASK;
+```
+
+If `Assignee` column is missing, run this in sql:
+
+```sql
+ALTER TABLE TASK
+ADD COLUMN Assignee VARCHAR(256),
+ADD CONSTRAINT fk_task_assignee
+FOREIGN KEY (Assignee) REFERENCES ACCOUNT(UserId);
+```
+
+This will update your existing schema without deleting records. 
+> Do not execute statement if the column already exists.
+
+Latest `SetupDB.sql` already includes this column, so fresh installations do not require this update.
+
+
+### Step 2: Configure and run app
+
+`DatabaseConnectionManager` provides default local database connection settings:
+
+- **Database URL:** `jdbc:mysql://localhost:3306/TCubedDB`
+- **Database User:** `TCubedTs`
+- **Database Password:** Must be explicitly configured.
+
+Only `DB_PASSWORD` is required when using the default local db config
+
+#### macOS / Linux
+
+```bash
+export DB_PASSWORD='TCubed2026'
+./mvnw spring-boot:run
+```
+
+#### Windows
+
+```powershell
+$env:DB_PASSWORD = "TCubed2026"
+.\mvnw.cmd spring-boot:run
+```
+
+#### Apache NetBeans
+
+Open the `TCubedApp` project in Apache NetBeans. Configure the following JVM option for the application's run config:
+
+```text
+-DDB_PASSWORD=TCubed2026
+```
+
+Run project and navigate to `http://localhost:8080`.
+
+The public landing page can load without database connectivity. 
+Account registration, auth, and task management require an active MySQL connection.
 
 ### Step 3: Run the Offline Unit Test Suite
 ```bash
