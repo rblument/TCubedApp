@@ -14,6 +14,11 @@ This document tracks known security debt, architectural trade-offs, build/enviro
   * *Recommendation:* Normalize and hash recovery answers before persisting them.
 * **Documented Local Database Credentials (`START_HERE.md` / `database/SetupDB.sql`):**
   Local setup instructions reference local MySQL credentials (`TCubedTs` / `TCubed2026`). These are strictly for local development—replace them with environment-injected credentials whenever the next team performs live web deployment.
+* **User facing internal Database Errors:**
+  Certain database exceptions are displayed directly to users,
+  exposing internal configuration details and SQL errors.
+  * *Recommendation:* Display user error messages that don't reveal too much while
+    retain detailed exceptions in the serverv console.
 
 ---
 
