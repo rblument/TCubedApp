@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's New - TCubed</title>
+    <link rel="stylesheet" data-th-href="@{/css/style.css}">
+</head>
+<body class="public-page-body">
+    <div data-th-replace="${session.userId != null} ? ~{fragments :: top-nav} : ~{fragments :: public-nav}"></div>
+
+    <main class="page-content whats-new-main">
+        <header class="whats-new-header">
+            <span class="whats-new-kicker">Cohort Versioning Model</span>
+            <h1>What's New in TCubed</h1>
+            <p class="whats-new-subtitle">
+                Each Regis University Computer Science Capstone cohort owns a major version release,
+                iterating cleanly on the architecture, workflows, and handoff documentation built by the previous team.
+            </p>
+        </header>
+
+        <section class="release-timeline" aria-label="TCubed Release History and Roadmap">
+            <!-- Version 1.0 Current Release Card -->
+            <article class="release-card">
+                <div class="release-card-top">
+                    <div>
+                        <span class="release-badge-current">v1.0 &bull; Fall 2026</span>
+                        <h2>Version 1.0</h2>
+                    </div>
+                    <span class="release-status-pill">Current Release</span>
+                </div>
+
+                <p class="release-card-subtitle">
+                    Founding Capstone Release &mdash; Built by Oscar Castillo Saucedo, Thomas Wintenburg, and Dylan Cassagnol
+                </p>
+
+                <ul class="release-highlights">
+                    <li>
+                        <strong>Core Architecture &amp; Persistence:</strong>
+                        Spring Boot 3.2, Thymeleaf, and live MySQL (<code>TCubedDB</code>) persistence across
+                        <code>ACCOUNT</code>, <code>PROJECT</code>, <code>PROJECT_MEMBER</code>, <code>BOARD</code>, <code>BUCKET</code>, and <code>TASK</code>.
+                    </li>
+                    <li>
+                        <strong>Kanban Workflow &amp; Task CRUD:</strong>
+                        Full create, edit modal, drag-and-drop reordering, dynamic project-member assignee dropdowns, and toast notifications.
+                    </li>
+                    <li>
+                        <strong>Workspace &amp; Account Management:</strong>
+                        UC-1 registration with SHA-256 hashing, UC-2 workspace administration with member controls, and <code>/settings</code> profile management with dynamic initials avatars.
+                    </li>
+                    <li>
+                        <strong>Archive Folders &amp; Retention:</strong>
+                        Named sprint archive folders and automatic 7-day trash retention with restore support.
+                    </li>
+                    <li>
+                        <strong>Quality Assurance:</strong>
+                        Automated JUnit 5 &amp; Mockito test suite verifying controllers, repositories, and domain models offline.
+                    </li>
+                </ul>
+            </article>
+
+            <!-- Version 2.0 Future Cohort Roadmap Card -->
+            <article class="release-card release-card-future">
+                <div class="release-card-top">
+                    <div>
+                        <span class="release-badge-future">v2.0 &bull; Next Cohort Roadmap</span>
+                        <h2>Version 2.0</h2>
+                    </div>
+                    <span class="release-status-pill release-status-planned">Planned Handoff</span>
+                </div>
+
+                <p class="release-card-subtitle">
+                    Planned Handoff Roadmap for the Inheriting Capstone Team
+                </p>
+
+                <ul class="release-highlights">
+                    <li>
+                        <strong>Surrogate Account Key Migration:</strong>
+                        Migrate to a surrogate <code>AccountId</code> primary key to support editable account email addresses without cascading key rewrites.
+                    </li>
+                    <li>
+                        <strong>Uploaded Profile Picture Storage:</strong>
+                        Expand beyond dynamic initials avatars with persistent user profile photo upload and rendering.
+                    </li>
+                    <li>
+                        <strong>SMTP Verification &amp; Password Recovery:</strong>
+                        Add outbound email verification during registration and self-service password reset flows.
+                    </li>
+                    <li>
+                        <strong>Containerized Cloud Deployment:</strong>
+                        Package the Spring Boot application and MySQL database with Docker for automated cloud hosting.
+                    </li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>TCubed v1.0 &bull; Regis University Computer Science Capstone</span>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a data-th-href="@{/}">Home</a>
+                <a data-th-href="@{/login}">Log In</a>
+                <a data-th-href="@{/register}">Get Started</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

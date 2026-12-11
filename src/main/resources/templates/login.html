@@ -1,27 +1,52 @@
 <!DOCTYPE html>
-<!--
- T^3: TCubed Task Tracking Tool
-
-  (C) Richard Blumenthal, All rights reserved
-
-  Unauthorized use, duplication or distribution without the authors'
-  permission is strictly prohibited.
-
-  Unless required by applicable law or agreed to in writing, this
-  software is distributed on an "AS IS" basis without warranties
-  or conditions of any kind, either expressed or implied.
--->
-
 <html lang="en">
-    
-<body>
-  <h2>TCubed</h2>
-  <!-- Standard data-th-if replaces th:if -->
-  <p data-th-if="${error}" data-th-text="${error}" style="color:red;"></p>
-  <form action="/login" method="post">
-    <input type="text" name="username" placeholder="Username" required /><br/><br/>
-    <input type="password" name="password" placeholder="Password" required /><br/><br/>
-    <button type="submit">Log In</button>
-  </form>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - TCubed</title>
+    <link rel="stylesheet" data-th-href="@{/css/style.css}">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a data-th-href="@{/}" class="brand-lockup auth-brand" aria-label="Return to TCubed landing page">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#052849"/>
+                    <path d="M14 18H40V25H31V48H23V25H14V18Z" fill="#FFFFFF"/>
+                    <rect x="44" y="16" width="8" height="4.5" rx="1.5" fill="#FFC700"/>
+                    <rect x="44" y="22.5" width="8" height="4.5" rx="1.5" fill="#0084FF"/>
+                    <rect x="44" y="29" width="8" height="4.5" rx="1.5" fill="#0084FF"/>
+                </svg>
+                <span class="brand-wordmark">
+                    <span class="brand-t">T</span><span class="brand-cubed">Cubed</span>
+                </span>
+            </a>
+            <p>Sign in to your project workspace</p>
+        </div>
+
+        <div data-th-if="${param.registered}" class="alert alert-success">
+            Account created successfully! Please log in.
+        </div>
+
+        <div data-th-if="${error}" class="alert alert-error" data-th-text="${error}"></div>
+
+        <form action="/login" method="post" class="auth-form">
+            <div class="form-group">
+                <label for="username">User ID / Email</label>
+                <input type="text" id="username" name="username" placeholder="test@regis.edu" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required />
+            </div>
+
+            <button type="submit" class="btn-primary">Log In</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a data-th-href="@{/register}">Create an Account</a>
+        </div>
+    </div>
 </body>
 </html>
